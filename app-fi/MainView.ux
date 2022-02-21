@@ -1,31 +1,22 @@
 <App Background="#333">
     <JavaScript>
-        module.exports = {
-            onPageLoaded : function(res) {
-                console.log("WebView arrived at "+ JSON.parse(res.json).url);
+            module.exports = {
+                onPageLoaded : function(res) {
+                    console.log("WebView arrived at "+ JSON.parse(res.json).url);
             }
         };
     </JavaScript>
     <DockPanel>
         <StatusBarBackground Dock="Top"/>
         <NativeViewHost>
-            <WebView Dock="Fill" ux:Name="webview">
+            <WebView Dock="Fill" Url="https://fuse-x.com/apps/upload">
                 <PageLoaded>
-                    <LoadHtml TargetNode="webview">
-                        <HTML>
-                            <![CDATA[
-                                <form method="post" enctype="multipart/form-data">
-                                    <div>
-                                        <label for="file">Choose file to upload</label>
-                                        <input type="file" id="file" name="file" multiple>
-                                    </div>
-                                    <div>
-                                        <button>Submit</button>
-                                    </div>
-                                </form>
-                            ]]>
-                        </HTML>
-                    </LoadHtml>
+                    <EvaluateJS Handler="{onPageLoaded}">
+                        var result = {
+                            url : document.location.href
+                        };
+                        return result;
+                    </EvaluateJS>
                 </PageLoaded>
             </WebView>
         </NativeViewHost>
