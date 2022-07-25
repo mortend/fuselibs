@@ -1,0 +1,18 @@
+<App Background="#333">
+    <DockPanel>
+        <StatusBarBackground Dock="Top"/>
+
+        <ZoomGesture Target="Translate" Maximum="3" Minimum="1" />
+        <PanGesture Target="Translate" ConstrainElement="test" />
+        <Panel>
+            <Panel ux:Name="test">
+                <InteractiveTransform ux:Name="Translate" />
+
+                <Text Value="Resize me" Color="White" FontSize="25" Alignment="Center" />
+                <Circle Width="350" Height="350" Color="Red" />
+            </Panel>
+        </Panel>
+
+        <BottomBarBackground Dock="Bottom" />
+    </DockPanel>
+</App>
