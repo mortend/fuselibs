@@ -1,7 +1,7 @@
 <Extensions Backend="CPlusPlus" Condition="USE_V8">
-	<Require Condition="OSX" LinkDirectory="@('lib/OSX':Path)" />
-	<Require Condition="WIN32" LinkDirectory="@('lib/Windows':Path)" />
-	<Require Condition="WIN32" SharedLibrary="@('lib/Windows/V8Simple.dll':Path)" />
+	<Require Condition="OSX" LinkDirectory="@('mac':Path)" />
+	<Require Condition="WIN32" LinkDirectory="@('win':Path)" />
+	<Require Condition="WIN32" SharedLibrary="@('win/V8Simple.dll':Path)" />
 	<Require IncludeDirectory="@('.':Path)" />
 	<Require Condition="!ANDROID" LinkLibrary="V8Simple" />
 

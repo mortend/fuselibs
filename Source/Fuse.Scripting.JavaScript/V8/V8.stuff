@@ -1,3 +1,12 @@
 if ANDROID {
     android: "https://www.nuget.org/api/v2/package/v8-android-static/7.6.303.30"
 }
+if DOTNET && HOST_WINDOWS {
+    dotnet: "https://www.nuget.org/api/v2/package/V8.Simple-dotnet/5.5.0"
+}
+if (DOTNET || NATIVE) && HOST_MAC {
+    mac: "https://www.nuget.org/api/v2/package/V8.Simple-macOS/5.5.0"
+}
+if (DOTNET || NATIVE) && HOST_WINDOWS {
+    win: "https://www.nuget.org/api/v2/package/V8.Simple-win32-x64/5.5.0"
+}
