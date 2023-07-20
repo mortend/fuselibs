@@ -121,8 +121,7 @@ namespace Fuse.Drawing
 		}
 	}
 
-	[Require("Assembly", "System.Drawing")]
-	[extern(DOTNET) Require("Source.Include","XliPlatform/GL.h")]
+	[extern(DOTNET) Require("Source.Include", "XliPlatform/GL.h")]
 	extern(DOTNET)
 	internal class DotNetSurface : Surface
 	{
