@@ -1,4 +1,4 @@
 <Extensions Backend="CIL">
-    <Require Assembly="System.Drawing" />
+    <Require Assembly="System.Drawing.Common" />
     <Require Condition="HOST_WINDOWS" Assembly="System.Windows.Forms" />
 </Extensions>
