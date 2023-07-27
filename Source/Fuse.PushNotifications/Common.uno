@@ -19,7 +19,7 @@ namespace Fuse.PushNotifications
 	)]
 	[Require("Gradle.Dependency.ClassPath", "com.google.gms:google-services:4.3.2")]
 	[Require("Gradle.AllProjects.Repository", "maven {url 'https://maven.google.com'}")]
-	[Require("Gradle.Dependency.Implementation", "com.google.firebase:firebase-analytics:17.2.1")]
+	[Require("Gradle.Dependency.Implementation", "com.google.firebase:firebase-analytics:21.3.0")]
 	[Require("Gradle.BuildFile.End", "apply plugin: 'com.google.gms.google-services'")]
 	public static class PushNotify
 	{
