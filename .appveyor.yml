@@ -23,3 +23,5 @@ build_script:
 
 test_script:
   - npm test
+  # Test subsequent build
+  - npm test -- --build-only
