@@ -18,7 +18,11 @@ build_script:
   - npm run doc-export
   # Build for Android
   - npx uno build android Tests/ManualTests/ManualTestingApp/ManualTestingApp.unoproj
+  # Test subsequent build
+  - npx uno build android Tests/ManualTests/ManualTestingApp/ManualTestingApp.unoproj
   # Build for Windows
+  - npx uno build native Tests/ManualTests/ManualTestingApp/ManualTestingApp.unoproj
+  # Test subsequent build
   - npx uno build native Tests/ManualTests/ManualTestingApp/ManualTestingApp.unoproj
 
 test_script:
