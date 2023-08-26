@@ -3,7 +3,7 @@
   "version": "3.0.0-beta.7",
   "description": "Fuselibs is a collection of Uno libraries that provide the UI framework used to build Fuse apps.",
   "devDependencies": {
-    "@fuse-open/uno": "https://ci.appveyor.com/api/buildjobs/qoukqbg1i88hvj88/artifacts/fuse-open-uno-3.0.0-beta.8.tgz"
+    "@fuse-open/uno": "https://ci.appveyor.com/api/buildjobs/v2ul5aec6ryfjfqj/artifacts/fuse-open-uno-3.0.0-beta.8.tgz"
   },
   "scripts": {
     "build": "uno doctor Source",
