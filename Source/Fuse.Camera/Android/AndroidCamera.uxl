@@ -6,7 +6,7 @@
 		<![CDATA[
 			<provider
 				android:name="com.fuse.fileprovider.CameraFileProvider"
-				android:authorities="@(Activity.Package).camera_file_provider"
+				android:authorities="@(activity.package).camera_file_provider"
 				android:exported="false"
 				android:grantUriPermissions="true">
 				<meta-data

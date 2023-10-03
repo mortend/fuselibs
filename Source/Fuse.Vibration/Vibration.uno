@@ -46,7 +46,7 @@ namespace Fuse.Vibration
 		@{
 			Activity a = com.fuse.Activity.getRootActivity();
 			Vibrator v = (Vibrator)a.getSystemService(Context.VIBRATOR_SERVICE);
-			v.vibrate((long)(@{AndroidVibrator:Of(_this)._seconds} * 1000));
+			v.vibrate((long)(@{AndroidVibrator:of(_this)._seconds} * 1000));
 		@}
 
 		public extern(Android) void Perform(PlatformPermission permission)

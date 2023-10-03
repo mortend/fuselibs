@@ -5,8 +5,8 @@ using Fuse.WebSocket;
 
 namespace SocketRocket
 {
-	[Require("IncludeDirectory", "@('include/':Path)")]
-	[Require("LinkDirectory", "@('lib/':Path)")]
+	[Require("IncludeDirectory", "@('include/':path)")]
+	[Require("LinkDirectory", "@('lib/':path)")]
 	[Require("LinkLibrary", "SocketRocket")]
 	[Require("Source.Include", "SRWebSocket.h")]
 	[Require("Xcode.Framework", "Security.framework")]
@@ -49,7 +49,7 @@ namespace SocketRocket
 							eventHandler:eventHandler
 							onReceivedMessage:receiveMessageHandler
 							onReceivedData:^(uint8_t * data, NSUInteger length) {
-								id<UnoArray> arr = @{byte[]:New((int)length)};
+								id<UnoArray> arr = @{byte[]:new((int)length)};
 								memcpy(arr.unoArray->Ptr(), data, length);
 								receiveDataHandler(arr);
 							}];
@@ -58,32 +58,32 @@ namespace SocketRocket
 		[Foreign(Language.ObjC)]
 		public void Connect()
 		@{
-			[@{WebSocketClient:Of(_this)._webSocket:Get()} connect];
+			[@{WebSocketClient:of(_this)._webSocket:get()} connect];
 		@}
 
 		[Foreign(Language.ObjC)]
 		public void Close()
 		@{
-			[@{WebSocketClient:Of(_this)._webSocket:Get()} disconnect];
+			[@{WebSocketClient:of(_this)._webSocket:get()} disconnect];
 		@}
 
 		[Foreign(Language.ObjC)]
 		public void Send(string data)
 		@{
-			[@{WebSocketClient:Of(_this)._webSocket:Get()} sendString:data];
+			[@{WebSocketClient:of(_this)._webSocket:get()} sendString:data];
 		@}
 
 		[Foreign(Language.ObjC)]
 		public void Send(byte[] data)
 		@{
 			const uint8_t *arrPtr = (const uint8_t *)[data unoArray]->Ptr();
-			[@{WebSocketClient:Of(_this)._webSocket:Get()} sendData:arrPtr length:[data count]];
+			[@{WebSocketClient:of(_this)._webSocket:get()} sendData:arrPtr length:[data count]];
 		@}
 
 		[Foreign(Language.ObjC)]
 		public void SetHeader(string key, string value)
 		@{
-			[@{WebSocketClient:Of(_this)._webSocket:Get()} setHeaderKey:key withValue:value];
+			[@{WebSocketClient:of(_this)._webSocket:get()} setHeaderKey:key withValue:value];
 		@}
 
 		void HandleEvent(string type, string message)

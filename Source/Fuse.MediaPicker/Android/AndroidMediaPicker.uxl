@@ -5,7 +5,7 @@
 		<![CDATA[
 			<provider
 				android:name="com.fuse.mediapicker.MediaPickerFileProvider"
-				android:authorities="@(Activity.Package).media_picker_file_provider"
+				android:authorities="@(activity.package).media_picker_file_provider"
 				android:exported="false"
 				android:grantUriPermissions="true">
 				<meta-data

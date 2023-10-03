@@ -198,7 +198,7 @@ namespace Fuse.Resources
 						}
 						catch (const uBase::Exception &e)
 						{
-							U_THROW(@{Uno.Exception(string):New(uString::Utf8(e.what()))});
+							U_THROW(@{Uno.Exception(string):new(uString::Utf8(e.what()))});
 						}
 					@}
 				}

@@ -96,7 +96,7 @@ namespace Fuse
 		[Foreign(Language.Java)]
 		public extern(Android) static void Authenticate(string reason, Action success, Action<string> fail)
 		@{
-			if (@{IsSupported():Call()}) {
+			if (@{IsSupported():call()}) {
 				Executor executor = ContextCompat.getMainExecutor(com.fuse.Activity.getRootActivity());
 				final BiometricPrompt biometricPrompt = new BiometricPrompt(com.fuse.Activity.getRootActivity(),
 						executor, new BiometricPrompt.AuthenticationCallback() {

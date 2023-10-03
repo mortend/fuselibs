@@ -8,7 +8,7 @@ using Uno.Graphics;
 
 namespace Fuse.iOS
 {
-	[Require("Source.Include", "@{Uno.Platform.iOS.Application:Include}")]
+	[Require("Source.Include", "@{Uno.Platform.iOS.Application:include}")]
 	[Require("Source.Include", "Foundation/Foundation.h")]
 	[Require("Source.Include", "CoreGraphics/CoreGraphics.h")]
 	[Require("Source.Include", "UIKit/UIKit.h")]
@@ -33,7 +33,7 @@ namespace Fuse.iOS
 			int width = (int) imageSize.width;
 			int height = (int) imageSize.height;
 
-			return @{Uno.Int2(int,int):New(width, height)};
+			return @{Uno.Int2(int,int):new(width, height)};
 		@}
 
 		static byte[] UIImageToRGBA8888(UIImage _image)
@@ -56,7 +56,7 @@ namespace Fuse.iOS
 				bitmapHeight = imageRect.size.width;
 			}
 
-			uArray *bitmap = @{byte[]:New(bitmapWidth * bitmapHeight * 4)};
+			uArray *bitmap = @{byte[]:new(bitmapWidth * bitmapHeight * 4)};
 
 			CGColorSpaceRef colorSpace = CGColorSpaceCreateDeviceRGB();
 			CGContextRef context = CGBitmapContextCreate(bitmap->Ptr(),

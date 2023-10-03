@@ -9,15 +9,15 @@ namespace Fuse.Text.Implementation
 	[Require("Source.Include", "hb-ft-cached.h")]
 	[Require("Source.Include", "ft2build.h")]
 	[Require("Source.Declaration", "#include FT_ADVANCES_H")]
-	[extern(APPLE) Require("IncludeDirectory", "@('../harfbuzz/include':Path)")]
-	[extern(ANDROID) Require("IncludeDirectory", "@('../harfbuzz/lib/Android/include':Path)")] // Android use a newer version of Harfbuzz
-	[extern(WIN32) Require("IncludeDirectory", "@('../harfbuzz/lib/Windows/include':Path)")] // Windows use a newer version of Harfbuzz
+	[extern(APPLE) Require("IncludeDirectory", "@('../harfbuzz/include':path)")]
+	[extern(ANDROID) Require("IncludeDirectory", "@('../harfbuzz/lib/Android/include':path)")] // Android use a newer version of Harfbuzz
+	[extern(WIN32) Require("IncludeDirectory", "@('../harfbuzz/lib/Windows/include':path)")] // Windows use a newer version of Harfbuzz
 	[extern(iOS) Require("Source.Include", "harfbuzz/hb-coretext.h")]
-	[extern(iOS) Require("LinkDirectory", "@('../harfbuzz/lib/iOS':Path)")]
-	[extern((PInvoke || NATIVE) && HOST_MAC) Require("LinkDirectory", "@('../harfbuzz/lib/OSX':Path)")]
+	[extern(iOS) Require("LinkDirectory", "@('../harfbuzz/lib/iOS':path)")]
+	[extern((PInvoke || NATIVE) && HOST_MAC) Require("LinkDirectory", "@('../harfbuzz/lib/OSX':path)")]
 	[extern((PInvoke || NATIVE) && HOST_MAC) Require("Xcode.Framework", "CoreText")]
-	[extern(Android) Require("StaticLibrary", "@('../harfbuzz/lib/Android/lib/${ANDROID_ABI}/libharfbuzz.a':Path)")]
-	[extern((PInvoke || NATIVE) && HOST_WINDOWS) Require("LinkDirectory", "@('../harfbuzz/lib/Windows':Path)")]
+	[extern(Android) Require("StaticLibrary", "@('../harfbuzz/lib/Android/lib/${ANDROID_ABI}/libharfbuzz.a':path)")]
+	[extern((PInvoke || NATIVE) && HOST_WINDOWS) Require("LinkDirectory", "@('../harfbuzz/lib/Windows':path)")]
 	[extern(!Android) Require("LinkLibrary", "harfbuzz")]
 	[TargetSpecificImplementation]
 	static extern(DOTNET || CPlusPlus || PInvoke) class Harfbuzz

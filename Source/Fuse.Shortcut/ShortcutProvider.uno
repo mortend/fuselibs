@@ -31,7 +31,7 @@ namespace Fuse.Shortcut
 			{
 				if (item[@"icon"] != nil)
 				{
-					NSString * path = @{GetBundlePath(string):Call(item[@"icon"])};
+					NSString * path = @{GetBundlePath(string):call(item[@"icon"])};
 					item[@"icon"] = [@"data/" stringByAppendingString:path];
 				}
 			}
@@ -110,7 +110,7 @@ namespace Fuse.Shortcut
 				final ShortcutInfo.Builder shortcutBuilder = new ShortcutInfo.Builder(context, type);
 				if (icon != null)
 				{
-					String path = @{GetBundlePath(string):Call(icon)};
+					String path = @{GetBundlePath(string):call(icon)};
 					if (path != "")
 					{
 						android.graphics.Bitmap bitmap = null;

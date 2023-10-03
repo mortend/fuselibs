@@ -64,7 +64,7 @@ namespace Fuse.Text.Implementation
 
 			// TODO
 			/* @{
-				atexit([](){ @{Done():Call()}; });
+				atexit([](){ @{Done():call()}; });
 			@} */
 			_initialized = true;
 		}

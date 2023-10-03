@@ -774,7 +774,7 @@ namespace Fuse.Controls.Native.iOS
 
 	}
 
-	[Require("Source.Include", "@{Uno.Platform.iOSDisplay:Include}")]
+	[Require("Source.Include", "@{Uno.Platform.iOSDisplay:include}")]
 	static extern(iOS) class TextEditSpeedHack
 	{
 		static bool _done;
@@ -785,7 +785,7 @@ namespace Fuse.Controls.Native.iOS
 				return;
 			_done = true;
 			var d = (Uno.Platform.iOSDisplay)Uno.Platform.Displays.MainDisplay;
-			var wobj = extern<ObjC.Object>(d)"@{Uno.Platform.iOSDisplay:Of($0)._handle}";
+			var wobj = extern<ObjC.Object>(d)"@{Uno.Platform.iOSDisplay:of($0)._handle}";
 			RunInner(wobj);
 		}
 

@@ -74,7 +74,7 @@ namespace Fuse.Controls.Native.iOS
 		static ObjC.Object CreateGlkView(ObjC.Object container)
 		@{
 			UIView* c = (UIView*)container;
-		#if @(METAL:Defined)
+		#if @(METAL:defined)
 			MGLKView* view = [[MGLKView alloc] init];
 		#else
 			GLKView* view = [[GLKView alloc] init];
@@ -82,7 +82,7 @@ namespace Fuse.Controls.Native.iOS
 			view.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
 			[[view layer] setAnchorPoint: { 0.0f, 0.0f }];
 			[view setBackgroundColor: [UIColor colorWithRed:0.0f green: 0.0f blue:0.0f alpha:0.0f]];
-		#if @(METAL:Defined)
+		#if @(METAL:defined)
 			[view setDrawableDepthFormat:MGLDrawableDepthFormat16];
 		#else
 			[view setDrawableDepthFormat:GLKViewDrawableDepthFormat16];
@@ -103,7 +103,7 @@ namespace Fuse.Controls.Native.iOS
 			if (x < 1 || y < 1)
 				return false;
 
-		#if @(METAL:Defined)
+		#if @(METAL:defined)
 			MGLKView* glkView = (MGLKView*)handle;
 			MGLContext* ctx = [[uContext sharedContext] glContext];
 		#else
@@ -128,7 +128,7 @@ namespace Fuse.Controls.Native.iOS
 		[Foreign(Language.ObjC)]
 		static void EndDraw(ObjC.Object handle)
 		@{
-		#if @(METAL:Defined)
+		#if @(METAL:defined)
 			MGLKView* glkView = (MGLKView*)handle;
 		#else
 			GLKView* glkView = (GLKView*)handle;
@@ -148,7 +148,7 @@ namespace Fuse.Controls.Native.iOS
 		[Foreign(Language.ObjC)]
 		static void DeleteDrawable(ObjC.Object handle)
 		@{
-		#if @(METAL:Defined)
+		#if @(METAL:defined)
 			MGLKView* glkView = (MGLKView*)handle;
 
 			// FIXME: No deleteDrawable method in MGLKView?
