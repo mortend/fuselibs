@@ -1,6 +1,6 @@
 <Extensions Backend="CPlusPlus" Condition="Android">
     <Using Namespace="Fuse.Android.Permissions" />
-    <ProcessFile Name="Permissions.java" TargetName="@(Java.SourceDirectory)/com/fuse/Permissions.java" />
+    <ProcessFile Name="Permissions.java" TargetName="@(java.sourceDirectory)/com/fuse/Permissions.java" />
     <Require Activity.OnPermissionsResult="com.fuse.Permissions.onRequestPermissionsResult(requestCode, permissions, grantResults);" />
     <Type Name="Android">
         <Method Signature="_access_checkin_properties():Fuse.Android.Permissions.PlatformPermission">
