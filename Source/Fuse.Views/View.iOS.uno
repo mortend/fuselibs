@@ -31,7 +31,7 @@ namespace Fuse.Views
 
 	[Require("Source.Include", "UIKit/UIKit.h")]
 	[Require("Source.Include", "iOS/ViewHost.h")]
-	[Require("Source.Include", "@{float2:include}")]
+	[Require("Source.Include", "@{float2:Include}")]
 	extern(iOS)
 	internal class View : IFrame
 	{
@@ -143,10 +143,10 @@ namespace Fuse.Views
 			@{
 				ArgumentsImpl* args = [[ArgumentsImpl alloc] init];
 				[args setGetArgsHandler: ^id () {
-					return @{CallbackClosure.GetArgs(object):call(e)};
+					return @{CallbackClosure.GetArgs(object):Call(e)};
 				}];
 				[args setGetDataJsonHandler: ^id () {
-					return @{CallbackClosure.SerializeData(object):call(e)};
+					return @{CallbackClosure.SerializeData(object):Call(e)};
 				}];
 				return args;
 			@}
@@ -200,7 +200,7 @@ namespace Fuse.Views
 			[viewHost setSizeThatFitsHandler:^CGSize (CGSize size) {
 				float width = (float)size.width;
 				float height = (float)size.height;
-				auto result = sizeThatFitsCallback(@{float2(float,float):new(width,height)});
+				auto result = sizeThatFitsCallback(@{float2(float,float):New(width,height)});
 				return CGSizeMake(result.X, result.Y);
 			}];
 
@@ -209,8 +209,8 @@ namespace Fuse.Views
 				auto y = frame.origin.y;
 				auto width = frame.size.width;
 				auto height = frame.size.height;
-				auto pos = @{float2(float,float):new(x,y)};
-				auto size = @{float2(float,float):new(width,height)};
+				auto pos = @{float2(float,float):New(x,y)};
+				auto size = @{float2(float,float):New(width,height)};
 				setFrameCallback(pos, size);
 			}];
 

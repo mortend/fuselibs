@@ -42,7 +42,7 @@ namespace Fuse
 		[Foreign(Language.ObjC)]
 		extern(iOS) static ObjC.Object CreateContext()
 		@{
-		#if @(METAL:defined)
+		#if @(METAL:Defined)
 			return [[MGLContext alloc] initWithAPI:kMGLRenderingAPIOpenGLES2 sharegroup:[MGLContext currentContext].sharegroup];
 		#else
 			return [[EAGLContext alloc] initWithAPI:kEAGLRenderingAPIOpenGLES2 sharegroup:[EAGLContext currentContext].sharegroup];
@@ -52,7 +52,7 @@ namespace Fuse
 		[Foreign(Language.ObjC)]
 		extern(iOS) static void SetCurrentContext(ObjC.Object context)
 		@{
-		#if @(METAL:defined)
+		#if @(METAL:Defined)
 			[MGLContext setCurrentContext: context];
 		#else
 			[EAGLContext setCurrentContext: context];

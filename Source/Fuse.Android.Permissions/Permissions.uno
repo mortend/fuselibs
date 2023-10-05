@@ -108,13 +108,13 @@ namespace Fuse.Android.Permissions
         [Foreign(Language.Java), ForeignFixedName]
         static void permissionRequestSucceeded(object x)
         @{
-            @{Succeeded(object):call(x)};
+            @{Succeeded(object):Call(x)};
         @}
 
         [Foreign(Language.Java), ForeignFixedName]
         static void permissionRequestFailed(object x)
         @{
-            @{Failed(object):call(x)};
+            @{Failed(object):Call(x)};
         @}
 
         public static extern(android) class Android

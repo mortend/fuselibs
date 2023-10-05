@@ -46,7 +46,7 @@ namespace Fuse.LocalNotifications
 				if (jsonData)
 				{
 					NSString* nsJsonPayload = [[NSString alloc] initWithData:jsonData encoding:NSUTF8StringEncoding];
-					@{Fuse.LocalNotifications.iOSImpl.OnReceivedLocalNotification(string):call(nsJsonPayload)};
+					@{Fuse.LocalNotifications.iOSImpl.OnReceivedLocalNotification(string):Call(nsJsonPayload)};
 				}
 			}
 		@}

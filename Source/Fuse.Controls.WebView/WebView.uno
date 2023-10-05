@@ -138,7 +138,7 @@ namespace Fuse.Controls
 		{
 			if defined(Android || iOS)
 			{
-				string scheme = @(project.mobile.uriScheme);
+				string scheme = @(Project.Mobile.UriScheme);
 				scheme = PreprocUriScheme(scheme);
 				string[] schemes = scheme!="" ? new string[]{scheme} :  new string[]{};
 

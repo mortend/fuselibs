@@ -43,12 +43,12 @@ namespace Fuse.Sensor
 				float x = accelerometerData.acceleration.x * -9.81f;
 				float y = accelerometerData.acceleration.y * -9.81f;
 				float z = accelerometerData.acceleration.z * -9.81f;
-				@{IOSAccelerometerProvider:of(_this).OnDataChanged(float,float,float):call(x,y,z)};
+				@{IOSAccelerometerProvider:Of(_this).OnDataChanged(float,float,float):Call(x,y,z)};
 			}
 			error:^void (NSError* err)
 			{
 				if (err != nil)
-					@{IOSAccelerometerProvider:of(_this).OnError(string):call(err.localizedDescription)};
+					@{IOSAccelerometerProvider:Of(_this).OnError(string):Call(err.localizedDescription)};
 			}
 			];
 			return accel;
@@ -60,7 +60,7 @@ namespace Fuse.Sensor
 			FOAccelerometer* accel = (FOAccelerometer*)handle;
 			bool started = [accel startSensing];
 			if (!started)
-				@{IOSAccelerometerProvider:of(_this).OnError(string):call(@"Accelerometer sensor is not available.")};
+				@{IOSAccelerometerProvider:Of(_this).OnError(string):Call(@"Accelerometer sensor is not available.")};
 		@}
 
 		[Foreign(Language.ObjC)]
@@ -69,7 +69,7 @@ namespace Fuse.Sensor
 			FOAccelerometer* accel = (FOAccelerometer*)handle;
 			bool stopped = [accel stopSensing];
 			if (!stopped)
-				@{IOSAccelerometerProvider:of(_this).OnError(string):call(@"Stopping Failed")};
+				@{IOSAccelerometerProvider:Of(_this).OnError(string):Call(@"Stopping Failed")};
 		@}
 
 		[Foreign(Language.ObjC)]
@@ -125,12 +125,12 @@ namespace Fuse.Sensor
 		@{
 			FOGyroscope* gyro = [[FOGyroscope alloc] initWithBlock:^void (CMGyroData* gyroData)
 			{
-				@{IOSGyroscopeProvider:of(_this).OnDataChanged(float,float,float):call(gyroData.rotationRate.x,gyroData.rotationRate.y,gyroData.rotationRate.z)};
+				@{IOSGyroscopeProvider:Of(_this).OnDataChanged(float,float,float):Call(gyroData.rotationRate.x,gyroData.rotationRate.y,gyroData.rotationRate.z)};
 			}
 			error:^void (NSError* err)
 			{
 				if (err != nil)
-					@{IOSGyroscopeProvider:of(_this).OnError(string):call(err.localizedDescription)};
+					@{IOSGyroscopeProvider:Of(_this).OnError(string):Call(err.localizedDescription)};
 			}
 			];
 			return gyro;
@@ -142,7 +142,7 @@ namespace Fuse.Sensor
 			FOGyroscope* gyro = (FOGyroscope*)handle;
 			bool started = [gyro startSensing];
 			if (!started)
-				@{IOSGyroscopeProvider:of(_this).OnError(string):call(@"Gyroscope sensor is not available.")};
+				@{IOSGyroscopeProvider:Of(_this).OnError(string):Call(@"Gyroscope sensor is not available.")};
 		@}
 
 		[Foreign(Language.ObjC)]
@@ -151,7 +151,7 @@ namespace Fuse.Sensor
 			FOGyroscope* gyro = (FOGyroscope*)handle;
 			bool stopped = [gyro stopSensing];
 			if (!stopped)
-				@{IOSGyroscopeProvider:of(_this).OnError(string):call(@"Stopping Failed")};
+				@{IOSGyroscopeProvider:Of(_this).OnError(string):Call(@"Stopping Failed")};
 		@}
 
 		[Foreign(Language.ObjC)]
@@ -207,12 +207,12 @@ namespace Fuse.Sensor
 		@{
 			FOMagnetometer* magneto = [[FOMagnetometer alloc] initWithBlock:^void (CMMagnetometerData* magnetoData)
 			{
-				@{IOSMagnetometerProvider:of(_this).OnDataChanged(float,float,float):call(magnetoData.magneticField.x,magnetoData.magneticField.y,magnetoData.magneticField.z)};
+				@{IOSMagnetometerProvider:Of(_this).OnDataChanged(float,float,float):Call(magnetoData.magneticField.x,magnetoData.magneticField.y,magnetoData.magneticField.z)};
 			}
 			error:^void (NSError* err)
 			{
 				if (err != nil)
-					@{IOSMagnetometerProvider:of(_this).OnError(string):call(err.localizedDescription)};
+					@{IOSMagnetometerProvider:Of(_this).OnError(string):Call(err.localizedDescription)};
 			}
 			];
 			return magneto;
@@ -224,7 +224,7 @@ namespace Fuse.Sensor
 			FOMagnetometer* magneto = (FOMagnetometer*)handle;
 			bool started = [magneto startSensing];
 			if (!started)
-				@{IOSMagnetometerProvider:of(_this).OnError(string):call(@"Magnetometer sensor is not available.")};
+				@{IOSMagnetometerProvider:Of(_this).OnError(string):Call(@"Magnetometer sensor is not available.")};
 		@}
 
 		[Foreign(Language.ObjC)]
@@ -233,7 +233,7 @@ namespace Fuse.Sensor
 			FOMagnetometer* magneto = (FOMagnetometer*)handle;
 			bool stopped = [magneto stopSensing];
 			if (!stopped)
-				@{IOSMagnetometerProvider:of(_this).OnError(string):call(@"Stopping Failed")};
+				@{IOSMagnetometerProvider:Of(_this).OnError(string):Call(@"Stopping Failed")};
 		@}
 
 		[Foreign(Language.ObjC)]
@@ -289,12 +289,12 @@ namespace Fuse.Sensor
 		@{
 			FODeviceMotion* motion = [[FODeviceMotion alloc] initWithBlock:^void (CMDeviceMotion* deviceMotionData)
 			{
-				@{IOSGravityProvider:of(_this).OnDataChanged(float,float,float):call(deviceMotionData.gravity.x,deviceMotionData.gravity.y,deviceMotionData.gravity.z)};
+				@{IOSGravityProvider:Of(_this).OnDataChanged(float,float,float):Call(deviceMotionData.gravity.x,deviceMotionData.gravity.y,deviceMotionData.gravity.z)};
 			}
 			error:^void (NSError* err)
 			{
 				if (err != nil)
-					@{IOSGravityProvider:of(_this).OnError(string):call(err.localizedDescription)};
+					@{IOSGravityProvider:Of(_this).OnError(string):Call(err.localizedDescription)};
 			}
 			];
 			return motion;
@@ -306,7 +306,7 @@ namespace Fuse.Sensor
 			FODeviceMotion* motion = (FODeviceMotion*)handle;
 			bool started = [motion startSensing];
 			if (!started)
-				@{IOSGravityProvider:of(_this).OnError(string):call(@"Gravity sensor is not available.")};
+				@{IOSGravityProvider:Of(_this).OnError(string):Call(@"Gravity sensor is not available.")};
 		@}
 
 		[Foreign(Language.ObjC)]
@@ -315,7 +315,7 @@ namespace Fuse.Sensor
 			FODeviceMotion* motion = (FODeviceMotion*)handle;
 			bool stopped = [motion stopSensing];
 			if (!stopped)
-				@{IOSGravityProvider:of(_this).OnError(string):call(@"Stopping Failed")};
+				@{IOSGravityProvider:Of(_this).OnError(string):Call(@"Stopping Failed")};
 		@}
 
 		[Foreign(Language.ObjC)]
@@ -375,12 +375,12 @@ namespace Fuse.Sensor
 				float x = deviceMotionData.userAcceleration.x * -1.0f;
 				float y = deviceMotionData.userAcceleration.y * -1.0f;
 				float z = deviceMotionData.userAcceleration.z * -1.0f;
-				@{IOSUserAccelerationProvider:of(_this).OnDataChanged(float,float,float):call(x,y,z)};
+				@{IOSUserAccelerationProvider:Of(_this).OnDataChanged(float,float,float):Call(x,y,z)};
 			}
 			error:^void (NSError* err)
 			{
 				if (err != nil)
-					@{IOSUserAccelerationProvider:of(_this).OnError(string):call(err.localizedDescription)};
+					@{IOSUserAccelerationProvider:Of(_this).OnError(string):Call(err.localizedDescription)};
 			}
 			];
 			return motion;
@@ -392,7 +392,7 @@ namespace Fuse.Sensor
 			FODeviceMotion* motion = (FODeviceMotion*)handle;
 			bool started = [motion startSensing];
 			if (!started)
-				@{IOSUserAccelerationProvider:of(_this).OnError(string):call(@"User Accelerometer sensor is not available.")};
+				@{IOSUserAccelerationProvider:Of(_this).OnError(string):Call(@"User Accelerometer sensor is not available.")};
 		@}
 
 		[Foreign(Language.ObjC)]
@@ -401,7 +401,7 @@ namespace Fuse.Sensor
 			FODeviceMotion* motion = (FODeviceMotion*)handle;
 			bool stopped = [motion stopSensing];
 			if (!stopped)
-				@{IOSUserAccelerationProvider:of(_this).OnError(string):call(@"Stopping Failed")};
+				@{IOSUserAccelerationProvider:Of(_this).OnError(string):Call(@"Stopping Failed")};
 		@}
 
 		[Foreign(Language.ObjC)]
@@ -457,12 +457,12 @@ namespace Fuse.Sensor
 		@{
 			FODeviceMotion* motion = [[FODeviceMotion alloc] initWithBlock:^void (CMDeviceMotion* deviceMotionData)
 			{
-				@{IOSRotationProvider:of(_this).OnDataChanged(float,float,float):call(deviceMotionData.rotationRate.x,deviceMotionData.rotationRate.y,deviceMotionData.rotationRate.z)};
+				@{IOSRotationProvider:Of(_this).OnDataChanged(float,float,float):Call(deviceMotionData.rotationRate.x,deviceMotionData.rotationRate.y,deviceMotionData.rotationRate.z)};
 			}
 			error:^void (NSError* err)
 			{
 				if (err != nil)
-					@{IOSRotationProvider:of(_this).OnError(string):call(err.localizedDescription)};
+					@{IOSRotationProvider:Of(_this).OnError(string):Call(err.localizedDescription)};
 			}
 			];
 			return motion;
@@ -474,7 +474,7 @@ namespace Fuse.Sensor
 			FODeviceMotion* motion = (FODeviceMotion*)handle;
 			bool started = [motion startSensing];
 			if (!started)
-				@{IOSRotationProvider:of(_this).OnError(string):call(@"Rotation sensor is not available.")};
+				@{IOSRotationProvider:Of(_this).OnError(string):Call(@"Rotation sensor is not available.")};
 		@}
 
 		[Foreign(Language.ObjC)]
@@ -483,7 +483,7 @@ namespace Fuse.Sensor
 			FODeviceMotion* motion = (FODeviceMotion*)handle;
 			bool stopped = [motion stopSensing];
 			if (!stopped)
-				@{IOSRotationProvider:of(_this).OnError(string):call(@"Stopping Failed")};
+				@{IOSRotationProvider:Of(_this).OnError(string):Call(@"Stopping Failed")};
 		@}
 
 		[Foreign(Language.ObjC)]
@@ -539,12 +539,12 @@ namespace Fuse.Sensor
 		@{
 			FOPedometer* pedometer = [[FOPedometer alloc] initWithBlock:^void (CMPedometerData* pedometerData)
 			{
-				@{IOSPedometerProvider:of(_this).OnDataChanged(float,float,float):call([pedometerData.numberOfSteps floatValue],0.0f,0.0f)};
+				@{IOSPedometerProvider:Of(_this).OnDataChanged(float,float,float):Call([pedometerData.numberOfSteps floatValue],0.0f,0.0f)};
 			}
 			error:^void (NSError* err)
 			{
 				if (err != nil)
-					@{IOSPedometerProvider:of(_this).OnError(string):call(err.localizedDescription)};
+					@{IOSPedometerProvider:Of(_this).OnError(string):Call(err.localizedDescription)};
 			}
 			];
 			return pedometer;
@@ -556,7 +556,7 @@ namespace Fuse.Sensor
 			FOPedometer* pedometer = (FOPedometer*)handle;
 			bool started = [pedometer startSensing];
 			if (!started)
-				@{IOSPedometerProvider:of(_this).OnError(string):call(@"Step counter sensor is not available.")};
+				@{IOSPedometerProvider:Of(_this).OnError(string):Call(@"Step counter sensor is not available.")};
 		@}
 
 		[Foreign(Language.ObjC)]
@@ -565,7 +565,7 @@ namespace Fuse.Sensor
 			FOPedometer* pedometer = (FOPedometer*)handle;
 			bool stopped = [pedometer stopSensing];
 			if (!stopped)
-				@{IOSPedometerProvider:of(_this).OnError(string):call(@"Stopping Failed")};
+				@{IOSPedometerProvider:Of(_this).OnError(string):Call(@"Stopping Failed")};
 		@}
 
 		[Foreign(Language.ObjC)]
@@ -623,12 +623,12 @@ namespace Fuse.Sensor
 			{
 				// default ios pressure data in kPa, we normalize pressure data to match android value in hPa / mbar
 				float pressure = [altitudeData.pressure floatValue]*10;
-				@{IOSPressureProvider:of(_this).OnDataChanged(float,float,float):call(pressure,[altitudeData.relativeAltitude floatValue],0.0f)};
+				@{IOSPressureProvider:Of(_this).OnDataChanged(float,float,float):Call(pressure,[altitudeData.relativeAltitude floatValue],0.0f)};
 			}
 			error:^void (NSError* err)
 			{
 				if (err != nil)
-					@{IOSPressureProvider:of(_this).OnError(string):call(err.localizedDescription)};
+					@{IOSPressureProvider:Of(_this).OnError(string):Call(err.localizedDescription)};
 			}
 			];
 			return pressure;
@@ -640,7 +640,7 @@ namespace Fuse.Sensor
 			FOPressure* pressure = (FOPressure*)handle;
 			bool started = [pressure startSensing];
 			if (!started)
-				@{IOSPressureProvider:of(_this).OnError(string):call(@"Pressure sensor is not available.")};
+				@{IOSPressureProvider:Of(_this).OnError(string):Call(@"Pressure sensor is not available.")};
 		@}
 
 		[Foreign(Language.ObjC)]
@@ -649,7 +649,7 @@ namespace Fuse.Sensor
 			FOPressure* pressure = (FOPressure*)handle;
 			bool stopped = [pressure stopSensing];
 			if (!stopped)
-				@{IOSPressureProvider:of(_this).OnError(string):call(@"Stopping Failed")};
+				@{IOSPressureProvider:Of(_this).OnError(string):Call(@"Stopping Failed")};
 		@}
 
 		[Foreign(Language.ObjC)]
@@ -704,12 +704,12 @@ namespace Fuse.Sensor
 		@{
 			FOBattery* battery = [[FOBattery alloc] initWithBlock:^void (FOBatteryData* batteryData)
 			{
-				@{IOSBatteryProvider:of(_this).OnDataChanged(ObjC.Object):call(batteryData)};
+				@{IOSBatteryProvider:Of(_this).OnDataChanged(ObjC.Object):Call(batteryData)};
 			}
 			error:^void (NSError* err)
 			{
 				if (err != nil)
-					@{IOSBatteryProvider:of(_this).OnError(string):call(err.localizedDescription)};
+					@{IOSBatteryProvider:Of(_this).OnError(string):Call(err.localizedDescription)};
 			}
 			];
 			return battery;
@@ -721,7 +721,7 @@ namespace Fuse.Sensor
 			FOBattery* battery = (FOBattery*)handle;
 			bool started = [battery startSensing];
 			if (!started)
-				@{IOSBatteryProvider:of(_this).OnError(string):call(@"Battery monitoring could not be started.")};
+				@{IOSBatteryProvider:Of(_this).OnError(string):Call(@"Battery monitoring could not be started.")};
 		@}
 
 		[Foreign(Language.ObjC)]
@@ -730,7 +730,7 @@ namespace Fuse.Sensor
 			FOBattery* battery = (FOBattery*)handle;
 			bool stopped = [battery stopSensing];
 			if (!stopped)
-				@{IOSBatteryProvider:of(_this).OnError(string):call(@"Stopping Failed")};
+				@{IOSBatteryProvider:Of(_this).OnError(string):Call(@"Stopping Failed")};
 		@}
 
 		[Foreign(Language.ObjC)]
@@ -786,12 +786,12 @@ namespace Fuse.Sensor
 		@{
 			FOConnection* connection = [[FOConnection alloc] initWithBlock:^void (FOConnectionStateData * status)
 			{
-				@{IOSConnectionStateProvider:of(_this).OnDataChanged(ObjC.Object):call(status)};
+				@{IOSConnectionStateProvider:Of(_this).OnDataChanged(ObjC.Object):Call(status)};
 			}
 			error:^void (NSError* err)
 			{
 				if (err != nil)
-					@{IOSConnectionStateProvider:of(_this).OnError(string):call(err.localizedDescription)};
+					@{IOSConnectionStateProvider:Of(_this).OnError(string):Call(err.localizedDescription)};
 			}
 			];
 			return connection;
@@ -803,7 +803,7 @@ namespace Fuse.Sensor
 			FOConnection* conn = (FOConnection*)handle;
 			bool started = [conn startSensing];
 			if (!started)
-				@{IOSConnectionStateProvider:of(_this).OnError(string):call(@"Connection State monitoring could not be started.")};
+				@{IOSConnectionStateProvider:Of(_this).OnError(string):Call(@"Connection State monitoring could not be started.")};
 		@}
 
 		[Foreign(Language.ObjC)]
@@ -812,7 +812,7 @@ namespace Fuse.Sensor
 			FOConnection* conn = (FOConnection*)handle;
 			bool stopped = [conn stopSensing];
 			if (!stopped)
-				@{IOSConnectionStateProvider:of(_this).OnError(string):call(@"Stopping Failed")};
+				@{IOSConnectionStateProvider:Of(_this).OnError(string):Call(@"Stopping Failed")};
 		@}
 
 		[Foreign(Language.ObjC)]

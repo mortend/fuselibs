@@ -23,8 +23,8 @@ namespace Fuse.Platform
 
 	[Require("Source.Include", "CoreGraphics/CoreGraphics.h")]
 	[Require("Source.Include", "UIKit/UIKit.h")]
-	[Require("Source.Include", "@{Uno.Platform.iOSDisplay:include}")]
-	[Require("Source.Include", "@{Uno.Platform.iOS.Application:include}")]
+	[Require("Source.Include", "@{Uno.Platform.iOSDisplay:Include}")]
+	[Require("Source.Include", "@{Uno.Platform.iOS.Application:Include}")]
 	[Require("Source.Include", "Uno-iOS/AppDelegate.h")]
 	[Require("Source.Include","objc/message.h")]
 	[Require("Source.Include", "NotificationCenterContext.h")]
@@ -120,7 +120,7 @@ namespace Fuse.Platform
 		@{
 			uNotificationCenterContext* ctx = (uNotificationCenterContext*)notificationContext;
 			CGFloat textScaleFactor = [ctx textScaleFactor];
-			@{uTextScaleFactorDidChange(float):call(textScaleFactor)};
+			@{uTextScaleFactorDidChange(float):Call(textScaleFactor)};
 		@}
 
 		static ObjC.Object _notificationContext = NewNotificationCenterContext();
@@ -206,8 +206,8 @@ namespace Fuse.Platform
 		public static extern uCGSize Pre_iOS8_HandleDeviceOrientation_Size(uCGSize cgsize, ObjC.Object view)
 		@{
 			if (NSFoundationVersionNumber <= NSFoundationVersionNumber_iOS_7_1
-				&& @{Uno.Platform.iOS.Application.IsLandscape():call()}
-				&& (!$1 || @{Uno.Platform.iOS.Application.IsRootView(ObjC.Object):call($1)}))
+				&& @{Uno.Platform.iOS.Application.IsLandscape():Call()}
+				&& (!$1 || @{Uno.Platform.iOS.Application.IsRootView(ObjC.Object):Call($1)}))
 			{
 				// Transpose dimensions
 				return CGSizeMake($0.height, $0.width);
@@ -369,15 +369,15 @@ namespace Fuse.Platform
 
 		private static int GetProjectSettingsOrientation()
 		{
-			if (@(project.mobile.orientations:toLower) == "portrait")
+			if (@(Project.Mobile.Orientations:ToLower) == "portrait")
 				return  extern<int>"UIInterfaceOrientationMaskPortrait | UIInterfaceOrientationMaskPortraitUpsideDown";
-			if (@(project.mobile.orientations:toLower) == "portraitupsidedown")
+			if (@(Project.Mobile.Orientations:ToLower) == "portraitupsidedown")
 				return  extern<int>"UIInterfaceOrientationMaskPortraitUpsideDown";
-			if (@(project.mobile.orientations:toLower) == "landscape")
+			if (@(Project.Mobile.Orientations:ToLower) == "landscape")
 				return  extern<int>"UIInterfaceOrientationMaskLandscapeLeft | UIInterfaceOrientationMaskLandscapeRight";
-			if (@(project.mobile.orientations:toLower) == "landscapeleft")
+			if (@(Project.Mobile.Orientations:ToLower) == "landscapeleft")
 				return  extern<int>"UIInterfaceOrientationMaskLandscapeLeft";
-			if (@(project.mobile.orientations:toLower) == "landscaperight")
+			if (@(Project.Mobile.Orientations:ToLower) == "landscaperight")
 				return  extern<int>"UIInterfaceOrientationMaskLandscapeRight";
 			return  extern<int>"UIInterfaceOrientationMaskAll";
 		}
@@ -458,32 +458,32 @@ namespace Fuse.Platform
 			{
 				case 0:
 				{
-					@{supportedOrientation:set(UIInterfaceOrientationMaskPortrait)};
+					@{supportedOrientation:Set(UIInterfaceOrientationMaskPortrait)};
 					value = [NSNumber numberWithInt:UIInterfaceOrientationPortrait];
 					break;
 				}
 				case 1:
 				{
-					@{supportedOrientation:set(UIInterfaceOrientationMaskLandscapeLeft)};
+					@{supportedOrientation:Set(UIInterfaceOrientationMaskLandscapeLeft)};
 					value = [NSNumber numberWithInt:UIInterfaceOrientationLandscapeLeft];
 					break;
 				}
 				case 2:
 				{
-					@{supportedOrientation:set(UIInterfaceOrientationMaskLandscapeRight)};
+					@{supportedOrientation:Set(UIInterfaceOrientationMaskLandscapeRight)};
 					value = [NSNumber numberWithInt:UIInterfaceOrientationLandscapeRight];
 					break;
 				}
 				case 3:
 				{
-					@{supportedOrientation:set(UIInterfaceOrientationMaskPortraitUpsideDown)};
+					@{supportedOrientation:Set(UIInterfaceOrientationMaskPortraitUpsideDown)};
 					value = [NSNumber numberWithInt:UIInterfaceOrientationPortraitUpsideDown];
 					break;
 				}
 				default:
 				{
 					int orientationMask = GetProjectSettingsOrientation();
-					@{supportedOrientation:set(orientationMask)};
+					@{supportedOrientation:Set(orientationMask)};
 					switch (orientationMask)
 					{
 						case UIInterfaceOrientationMaskPortrait | UIInterfaceOrientationMaskPortraitUpsideDown:
@@ -514,10 +514,10 @@ namespace Fuse.Platform
 					}
 					UIWindowScene* windowScene = (UIWindowScene*)scene;
 					UIInterfaceOrientationMask currentInterfaceOrientation = 1 << windowScene.interfaceOrientation;
-					if (!(@{supportedOrientation:get()} & currentInterfaceOrientation)) {
+					if (!(@{supportedOrientation:Get()} & currentInterfaceOrientation)) {
 						[[[windowScene keyWindow] rootViewController] setNeedsUpdateOfSupportedInterfaceOrientations];
 						UIWindowSceneGeometryPreferencesIOS* preference =
-						[[UIWindowSceneGeometryPreferencesIOS alloc] initWithInterfaceOrientations:@{supportedOrientation:get()}];
+						[[UIWindowSceneGeometryPreferencesIOS alloc] initWithInterfaceOrientations:@{supportedOrientation:Get()}];
 						[windowScene requestGeometryUpdateWithPreferences:preference
 										errorHandler:^(NSError* error) {
 											NSLog(@"Failed to change device orientation: %@",error);

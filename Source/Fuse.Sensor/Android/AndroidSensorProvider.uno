@@ -44,7 +44,7 @@ namespace Fuse.Sensor
 			try {
 				((com.fuse.sensorkit.AccelerometerSensor)handle).start();
 			} catch (Exception e) {
-				@{AndroidAccelerometerProvider:of(_this).OnError(string):call(e.getMessage())};
+				@{AndroidAccelerometerProvider:Of(_this).OnError(string):Call(e.getMessage())};
 			}
 		@}
 
@@ -111,7 +111,7 @@ namespace Fuse.Sensor
 			try {
 				((com.fuse.sensorkit.GyroscopeSensor)handle).start();
 			} catch (Exception e) {
-				@{AndroidGyroscopeProvider:of(_this).OnError(string):call(e.getMessage())};
+				@{AndroidGyroscopeProvider:Of(_this).OnError(string):Call(e.getMessage())};
 			}
 		@}
 
@@ -178,7 +178,7 @@ namespace Fuse.Sensor
 			try {
 				((com.fuse.sensorkit.MagnetometerSensor)handle).start();
 			} catch (Exception e) {
-				@{AndroidMagnetometerProvider:of(_this).OnError(string):call(e.getMessage())};
+				@{AndroidMagnetometerProvider:Of(_this).OnError(string):Call(e.getMessage())};
 			}
 		@}
 
@@ -245,7 +245,7 @@ namespace Fuse.Sensor
 			try {
 				((com.fuse.sensorkit.UserAccelerationSensor)handle).start();
 			} catch (Exception e) {
-				@{AndroidUserAccelerationProvider:of(_this).OnError(string):call(e.getMessage())};
+				@{AndroidUserAccelerationProvider:Of(_this).OnError(string):Call(e.getMessage())};
 			}
 		@}
 
@@ -312,7 +312,7 @@ namespace Fuse.Sensor
 			try {
 				((com.fuse.sensorkit.GravitySensor)handle).start();
 			} catch (Exception e) {
-				@{AndroidGravityProvider:of(_this).OnError(string):call(e.getMessage())};
+				@{AndroidGravityProvider:Of(_this).OnError(string):Call(e.getMessage())};
 			}
 		@}
 
@@ -379,7 +379,7 @@ namespace Fuse.Sensor
 			try {
 				((com.fuse.sensorkit.RotationSensor)handle).start();
 			} catch (Exception e) {
-				@{AndroidRotationProvider:of(_this).OnError(string):call(e.getMessage())};
+				@{AndroidRotationProvider:Of(_this).OnError(string):Call(e.getMessage())};
 			}
 		@}
 
@@ -446,7 +446,7 @@ namespace Fuse.Sensor
 			try {
 				((com.fuse.sensorkit.PedometerSensor)handle).start();
 			} catch (Exception e) {
-				@{AndroidPedometerProvider:of(_this).OnError(string):call(e.getMessage())};
+				@{AndroidPedometerProvider:Of(_this).OnError(string):Call(e.getMessage())};
 			}
 		@}
 
@@ -513,7 +513,7 @@ namespace Fuse.Sensor
 			try {
 				((com.fuse.sensorkit.PressureSensor)handle).start();
 			} catch (Exception e) {
-				@{AndroidPressureProvider:of(_this).OnError(string):call(e.getMessage())};
+				@{AndroidPressureProvider:Of(_this).OnError(string):Call(e.getMessage())};
 			}
 		@}
 
@@ -580,7 +580,7 @@ namespace Fuse.Sensor
 			try {
 				((com.fuse.sensorkit.BatterySensor)handle).start();
 			} catch (Exception e) {
-				@{AndroidBatteryProvider:of(_this).OnError(string):call(e.getMessage())};
+				@{AndroidBatteryProvider:Of(_this).OnError(string):Call(e.getMessage())};
 			}
 		@}
 
@@ -647,7 +647,7 @@ namespace Fuse.Sensor
 			try {
 				((com.fuse.sensorkit.ConnectionStateSensor)handle).start();
 			} catch (Exception e) {
-				@{AndroidConnectionStateProvider:of(_this).OnError(string):call(e.getMessage())};
+				@{AndroidConnectionStateProvider:Of(_this).OnError(string):Call(e.getMessage())};
 			}
 		@}
 

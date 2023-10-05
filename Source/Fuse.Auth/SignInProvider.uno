@@ -171,7 +171,7 @@ namespace Fuse
 		[Foreign(Language.Java)]
 		extern(android) static void SignIn(Java.Object intent)
 		@{
-			int requestCode = @{RequestCode:get()};
+			int requestCode = @{RequestCode:Get()};
 			com.fuse.Activity.getRootActivity().startActivityForResult((Intent)intent, requestCode);
 		@}
 
@@ -188,7 +188,7 @@ namespace Fuse
 			Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
 			try {
 				GoogleSignInAccount account = task.getResult(ApiException.class);
-				@{SaveAccount(Java.Object):call(account)};
+				@{SaveAccount(Java.Object):Call(account)};
 				if (success != null)
 					success.run();
 			} catch (ApiException e) {
@@ -211,13 +211,13 @@ namespace Fuse
 			GoogleSignInAccount account = GoogleSignIn.getLastSignedInAccount(Activity.getRootActivity());
 			if (account != null)
 			{
-				@{SaveAccount(Java.Object):call(account)};
+				@{SaveAccount(Java.Object):Call(account)};
 				if (result != null)
 					result.run(true);
 			}
 			else
 			{
-				@{ClearAccount():call()};
+				@{ClearAccount():Call()};
 				if (result != null)
 					result.run(false);
 			}
@@ -228,7 +228,7 @@ namespace Fuse
 		@{
 			com.fuse.Activity.ResultListener l = new com.fuse.Activity.ResultListener() {
 				@Override public boolean onResult(int requestCode, int resultCode, android.content.Intent data) {
-					@{OnResult(int,Java.Object):call(requestCode, data)};
+					@{OnResult(int,Java.Object):Call(requestCode, data)};
 					return false;
 				}
 			};

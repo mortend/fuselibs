@@ -5,9 +5,9 @@
 #include <Uno-iOS/AppDelegate.h>
 #include <Uno-iOS/Uno-iOS.h>
 
-@(appDelegate.headerFile.declaration:join())
+@(AppDelegate.HeaderFile.Declaration:Join())
 
-@{Uno.Rect:includeDirective}
+@{Uno.Rect:IncludeDirective}
 
 @interface uAppDelegate (StatusBar)
 

@@ -33,10 +33,10 @@ namespace Fuse.iOS.Bindings
 		public TextLayout()
 		@{
 			NSLayoutManager* lm = [[NSLayoutManager alloc] init];
-			@{TextLayout:of(_this).LayoutManager:set(lm)};
+			@{TextLayout:Of(_this).LayoutManager:Set(lm)};
 
 			NSMutableParagraphStyle* ps = [[NSParagraphStyle defaultParagraphStyle] mutableCopy];
-			@{ObjC.Object:of(_this)._style:set(ps)};
+			@{ObjC.Object:Of(_this)._style:Set(ps)};
 		@}
 
 		public bool UpdateLayout(Fuse.Controls.TextControl control, float2 size, bool useMin=false)
@@ -180,9 +180,9 @@ namespace Fuse.iOS.Bindings
 		@{
 			CGRect rect = [(NSLayoutManager*)layoutManager
 				usedRectForTextContainer:(NSTextContainer*)textContainer];
-			@{float2} pos = @{float2(float, float):new((float)rect.origin.x, (float)-rect.origin.y)}; // Apple's coordinate systems and/or APIs are crazy.
-			@{float2} size = @{float2(float, float):new((float)rect.size.width, (float)rect.size.height)};
-			return @{CreateRect(float2, float2):call(pos, size)};
+			@{float2} pos = @{float2(float, float):New((float)rect.origin.x, (float)-rect.origin.y)}; // Apple's coordinate systems and/or APIs are crazy.
+			@{float2} size = @{float2(float, float):New((float)rect.size.width, (float)rect.size.height)};
+			return @{CreateRect(float2, float2):Call(pos, size)};
 		@}
 	}
 

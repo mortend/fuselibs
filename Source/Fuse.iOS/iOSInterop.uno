@@ -9,7 +9,7 @@ using Fuse.Drawing;
 
 namespace Fuse.iOS.Bindings
 {
-	[Require("Source.Include", "@{Uno.Platform.CoreApp:include}")]
+	[Require("Source.Include", "@{Uno.Platform.CoreApp:Include}")]
 	internal extern(iOS) static class iOSDeviceInterop
 	{
 		public static bool IsRootView(ObjC.Object uiView)

@@ -21,7 +21,7 @@ namespace Fuse.Android
 					boolean _focusWasEditText;
 					public void onGlobalFocusChanged(View oldFocus, View newFocus) {
 						if (_focusWasEditText)
-							@{StatusBarConfig.UpdateStatusBar():call()};
+							@{StatusBarConfig.UpdateStatusBar():Call()};
 
 						_focusWasEditText = newFocus instanceof android.widget.EditText;
 					}

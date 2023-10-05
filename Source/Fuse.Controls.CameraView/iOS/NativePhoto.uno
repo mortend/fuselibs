@@ -238,7 +238,7 @@ namespace Fuse.Controls.iOS
 			CVOpenGLESTextureRef textureHandle;
 			CVOpenGLESTextureCacheRef textureCacheHandle;
 
-		#if @(METAL:defined)
+		#if @(METAL:Defined)
 			U_ERROR("NativePhoto: Not supported on Metal");
 		#else
 			#if COREVIDEO_USE_EAGLCONTEXT_CLASS_IN_API

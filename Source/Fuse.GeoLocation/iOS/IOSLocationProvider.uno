@@ -37,22 +37,22 @@ namespace Fuse.GeoLocation
 			lm.pausesLocationUpdatesAutomatically = false;
 			LocationManagerDelegate* lmDelegate = [[LocationManagerDelegate alloc] initWithBlock: ^void (CLLocation* location)
 			{
-				@{IOSLocationProvider:of(_this).OnLocationChanged(ObjC.Object):call(location)};
+				@{IOSLocationProvider:Of(_this).OnLocationChanged(ObjC.Object):Call(location)};
 			}
 			error: ^void (NSError* err)
 			{
-				@{IOSLocationProvider:of(_this).OnError(string):call(err.localizedDescription)};
+				@{IOSLocationProvider:Of(_this).OnError(string):Call(err.localizedDescription)};
 			}
 			changeAuthorizationStatus: ^void (int status)
 			{
-				@{IOSLocationProvider:of(_this).OnChangeAuthorizationStatus(int):call(status)};
+				@{IOSLocationProvider:Of(_this).OnChangeAuthorizationStatus(int):Call(status)};
 			}
 			];
 
 			lm.delegate = lmDelegate;
 
-			@{IOSLocationProvider:of(_this)._lm:set(lm)};
-			@{IOSLocationProvider:of(_this)._lmDelegate:set(lmDelegate)};
+			@{IOSLocationProvider:Of(_this)._lm:Set(lm)};
+			@{IOSLocationProvider:Of(_this)._lmDelegate:Set(lmDelegate)};
 		@}
 
 		void OnLocationChanged(ObjC.Object clLocation)

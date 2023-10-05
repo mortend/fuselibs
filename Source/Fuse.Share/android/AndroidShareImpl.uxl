@@ -6,7 +6,7 @@
 		<![CDATA[
 			<provider
 				android:name="com.fuse.fileprovider.ShareFileProvider"
-				android:authorities="@(activity.package).share_file_provider"
+				android:authorities="@(Activity.Package).share_file_provider"
 				android:exported="false"
 				android:grantUriPermissions="true">
 				<meta-data

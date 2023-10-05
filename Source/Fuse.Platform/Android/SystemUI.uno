@@ -129,10 +129,10 @@ namespace Fuse.Platform
 				@Override public void onStart() {}
 				@Override public void onWindowFocusChanged(boolean hasFocus) {}
 
-				@Override public void onPause() { @{OnPause():call()}; }
-				@Override public void onResume() { @{OnResume():call()}; }
-				@Override public void onDestroy() { @{OnDestroy():call()}; }
-				@Override public void onConfigurationChanged(android.content.res.Configuration config) { @{OnConfigChanged():call()}; }
+				@Override public void onPause() { @{OnPause():Call()}; }
+				@Override public void onResume() { @{OnResume():Call()}; }
+				@Override public void onDestroy() { @{OnDestroy():Call()}; }
+				@Override public void onConfigurationChanged(android.content.res.Configuration config) { @{OnConfigChanged():Call()}; }
 			});
 		@}
 
@@ -146,9 +146,9 @@ namespace Fuse.Platform
 		[Foreign(Language.Java)]
 		static void OnResume()
 		@{
-			@{UpdateStatusBar():call()};
+			@{UpdateStatusBar():Call()};
 			((FrameLayout)@{RootLayout}).setVisibility(View.VISIBLE);
-			@{ReadConfiguration():call()};
+			@{ReadConfiguration():Call()};
 		@}
 
 		static void OnDestroy()
@@ -167,7 +167,7 @@ namespace Fuse.Platform
 		static public void ReadConfiguration()
 		@{
 			float fontScale = com.fuse.Activity.getRootActivity().getResources().getConfiguration().fontScale;
-			@{UpdateTextScaleFactor(float):call(fontScale)};
+			@{UpdateTextScaleFactor(float):Call(fontScale)};
 
 		@}
 
@@ -183,17 +183,17 @@ namespace Fuse.Platform
 
 			// status bar
 			activity.getWindow().requestFeature(Window.FEATURE_ACTION_BAR);
-			#if @(project.mobile.showStatusbar)
-				@{HideActionBar():call()};
+			#if @(Project.Mobile.ShowStatusbar)
+				@{HideActionBar():Call()};
 			#endif
 
 			// layouts
-			if (@{SuperLayout}==null) @{CreateLayouts():call()};
+			if (@{SuperLayout}==null) @{CreateLayouts():Call()};
 			activity.getWindow().setContentView(((FrameLayout)@{SuperLayout}));
-			ViewTreeObserver.OnGlobalLayoutListener kl = new ViewTreeObserver.OnGlobalLayoutListener() { public void onGlobalLayout() { @{unoOnGlobalLayout():call()}; }};
-			@{_keyboardListener:set(kl)};
-			@{Attach(Java.Object):call(@{RootLayout})};
-			@{HookOntoRawActivityEvents():call()};
+			ViewTreeObserver.OnGlobalLayoutListener kl = new ViewTreeObserver.OnGlobalLayoutListener() { public void onGlobalLayout() { @{unoOnGlobalLayout():Call()}; }};
+			@{_keyboardListener:Set(kl)};
+			@{Attach(Java.Object):Call(@{RootLayout})};
+			@{HookOntoRawActivityEvents():Call()};
 		@}
 
 		[Foreign(Language.Java)]
@@ -203,13 +203,13 @@ namespace Fuse.Platform
 
 			FrameLayout superLayout = new FrameLayout(activity);
 			FrameLayout rootLayout = new FrameLayout(activity);
-			@{SuperLayout:set(superLayout)};
-			@{RootLayout:set(rootLayout)};
-			superLayout.addOnLayoutChangeListener((OnLayoutChangeListener)@{MakePostV11LayoutChangeListener():call()});
+			@{SuperLayout:Set(superLayout)};
+			@{RootLayout:Set(rootLayout)};
+			superLayout.addOnLayoutChangeListener((OnLayoutChangeListener)@{MakePostV11LayoutChangeListener():Call()});
 
 			superLayout.addView(((FrameLayout)@{RootLayout}));
-			@{SetFrame(Java.Object,int,int,int):call(@{RootLayout}, 0, 0, @{GetRealDisplayHeight():call()})};
-			@{CompensateRootLayoutForSystemUI():call()};
+			@{SetFrame(Java.Object,int,int,int):Call(@{RootLayout}, 0, 0, @{GetRealDisplayHeight():Call()})};
+			@{CompensateRootLayoutForSystemUI():Call()};
 		@}
 
 		//------------------------------------------------------------
@@ -240,7 +240,7 @@ namespace Fuse.Platform
 			// ActionBar is ugly, hide it
 			// details: http://stackoverflow.com/a/14167949/574033
 			ActionBar actionBar = com.fuse.Activity.getRootActivity().getActionBar();
-			#if @(project.mobile.showStatusbar)
+			#if @(Project.Mobile.ShowStatusbar)
 			if (actionBar!=null)
 				actionBar.hide();
 			#endif
@@ -264,8 +264,8 @@ namespace Fuse.Platform
 					result = @{cachedOpenSize};
 					}
 				} else {
-					@{hasCachedStatusBarSize:set(true)};
-					@{cachedOpenSize:set(result)};
+					@{hasCachedStatusBarSize:Set(true)};
+					@{cachedOpenSize:Set(result)};
 				}
 			}
 			return (float)result;
@@ -276,13 +276,13 @@ namespace Fuse.Platform
 		@{
 			com.fuse.Activity.getRootActivity().runOnUiThread(new Runnable() { public void run()
 			{
-				@{_systemUIState:set(@{SysUIState.Normal})};
+				@{_systemUIState:Set(@{SysUIState.Normal})};
 				View decorView = com.fuse.Activity.getRootActivity().getWindow().getDecorView();
 				// Hide the status bar.
 				decorView.setSystemUiVisibility(View.SYSTEM_UI_FLAG_VISIBLE);
-				@{HideActionBar():call()};
-				@{CompensateRootLayoutForSystemUI():call()};
-				@{cppOnTopFrameChanged(int):call((int)@{GetStatusBarHeight():call()})};
+				@{HideActionBar():Call()};
+				@{CompensateRootLayoutForSystemUI():Call()};
+				@{cppOnTopFrameChanged(int):Call((int)@{GetStatusBarHeight():Call()})};
 			}});
 		@}
 
@@ -292,13 +292,13 @@ namespace Fuse.Platform
 		@{
 			com.fuse.Activity.getRootActivity().runOnUiThread(new Runnable() { public void run()
 			{
-				@{_systemUIState:set(@{SysUIState.StatusBarHidden})};
+				@{_systemUIState:Set(@{SysUIState.StatusBarHidden})};
 				View decorView = com.fuse.Activity.getRootActivity().getWindow().getDecorView();
 				// Hide the status bar.
 				decorView.setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN);
-				@{HideActionBar():call()};
-				@{CompensateRootLayoutForSystemUI():call()};
-				@{cppOnTopFrameChanged(int):call(0)};
+				@{HideActionBar():Call()};
+				@{CompensateRootLayoutForSystemUI():Call()};
+				@{cppOnTopFrameChanged(int):Call(0)};
 			}});
 		@}
 
@@ -335,7 +335,7 @@ namespace Fuse.Platform
 				int flags = decorView.getSystemUiVisibility();
 				flags |= 0x2000;
 				decorView.setSystemUiVisibility(flags);
-				@{_statusbarStyle:set(@{StatusBarStyle.Dark})};
+				@{_statusbarStyle:Set(@{StatusBarStyle.Dark})};
 				return true;
 			}
 			return false;
@@ -350,7 +350,7 @@ namespace Fuse.Platform
 				int flags = decorView.getSystemUiVisibility();
 				flags &= ~0x2000;
 				decorView.setSystemUiVisibility(flags);
-				@{_statusbarStyle:set(@{StatusBarStyle.Light})};
+				@{_statusbarStyle:Set(@{StatusBarStyle.Light})};
 				return true;
 			}
 			return false;
@@ -390,7 +390,7 @@ namespace Fuse.Platform
 		static void EnterFullscreen()
 		@{
 			com.fuse.Activity.getRootActivity().runOnUiThread(new Runnable() { public void run() {
-				@{_systemUIState:set(@{SysUIState.Fullscreen})};
+				@{_systemUIState:Set(@{SysUIState.Fullscreen})};
 				View decorView = com.fuse.Activity.getRootActivity().getWindow().getDecorView();
 				// Hide the status bar.
 				decorView.setSystemUiVisibility(
@@ -400,9 +400,9 @@ namespace Fuse.Platform
 						| View.SYSTEM_UI_FLAG_HIDE_NAVIGATION // hide nav bar
 						| View.SYSTEM_UI_FLAG_FULLSCREEN // hide status bar
 						| View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
-				@{HideActionBar():call()};
-				@{CompensateRootLayoutForSystemUI():call()};
-				@{cppOnTopFrameChanged(int):call(0)};
+				@{HideActionBar():Call()};
+				@{CompensateRootLayoutForSystemUI():Call()};
+				@{cppOnTopFrameChanged(int):Call(0)};
 			}});
 		@}
 
@@ -437,12 +437,12 @@ namespace Fuse.Platform
 			android.view.Display display = com.fuse.Activity.getRootActivity().getWindowManager().getDefaultDisplay();
 			DisplayMetrics realMetrics = new DisplayMetrics();
 			display.getRealMetrics(realMetrics);
-			@{realWidth:set(realMetrics.widthPixels)};
-			@{realHeight:set(realMetrics.heightPixels)};
+			@{realWidth:Set(realMetrics.widthPixels)};
+			@{realHeight:Set(realMetrics.heightPixels)};
 			if (@{SuperLayout}!=null) {
 				int tmp = ((FrameLayout)@{SuperLayout}).getWidth();
 				if (tmp!=0 && tmp!= @{realHeight} && @{realWidth}!=tmp) {
-					@{realWidth:set(tmp)};
+					@{realWidth:Set(tmp)};
 				}
 			}
 		@}
@@ -480,7 +480,7 @@ namespace Fuse.Platform
 		[Foreign(Language.Java)]
 		static void SetAsRootView(Java.Object view)
 		@{
-			@{Fuse.Platform.SystemUI.OnCreate():call()};
+			@{Fuse.Platform.SystemUI.OnCreate():Call()};
 
 			final View uview = (View)view;
 			com.fuse.Activity.getRootActivity().runOnUiThread(new Runnable() { public void run() {
@@ -522,7 +522,7 @@ namespace Fuse.Platform
 		[Foreign(Language.Java)]
 		static float GetDensity()
 		@{
-				DisplayMetrics m = (DisplayMetrics)@{GetDisplayMetrics():call()};
+				DisplayMetrics m = (DisplayMetrics)@{GetDisplayMetrics():Call()};
 			return m.density;
 		@}
 
@@ -532,8 +532,8 @@ namespace Fuse.Platform
 		@{
 			return new OnLayoutChangeListener() {
 
-				int lastWidth = (int)@{GetRealDisplayWidth():call()};
-				int lastHeight = @{GetRealDisplayHeight():call()};
+				int lastWidth = (int)@{GetRealDisplayWidth():Call()};
+				int lastHeight = @{GetRealDisplayHeight():Call()};
 
 				@Override
 					public void onLayoutChange(View v, int left, int top, int right, int bottom, int oldLeft, int oldTop, int oldRight, int oldBottom) {
@@ -542,9 +542,9 @@ namespace Fuse.Platform
 					if (newWidth!=lastWidth || newHeight!=lastHeight) {
 						lastHeight = newHeight;
 						lastWidth = newWidth;
-						@{cppOnConfigChanged():call()};
+						@{cppOnConfigChanged():Call()};
 						ViewTreeObserver.OnGlobalLayoutListener kl = ((ViewTreeObserver.OnGlobalLayoutListener)@{_keyboardListener});
-						if (kl!=null) @{ResendFrameSizes():call()};
+						if (kl!=null) @{ResendFrameSizes():Call()};
 					}
 				}
 			};
@@ -579,7 +579,7 @@ namespace Fuse.Platform
 		@{
 			FrameLayout layout = (FrameLayout)_layout;
 			if (@{layoutAttachedTo}!=null) { return; }
-			@{layoutAttachedTo:set(layout)};
+			@{layoutAttachedTo:Set(layout)};
 			layout.getViewTreeObserver().addOnGlobalLayoutListener(((ViewTreeObserver.OnGlobalLayoutListener)@{_keyboardListener}));
 		@}
 
@@ -589,24 +589,24 @@ namespace Fuse.Platform
 			if (@{layoutAttachedTo}!=null) {
 				((FrameLayout)@{RootLayout}).getViewTreeObserver().removeOnGlobalLayoutListener(((ViewTreeObserver.OnGlobalLayoutListener)@{_keyboardListener}));
 			}
-			@{layoutAttachedTo:set(null)};
+			@{layoutAttachedTo:Set(null)};
 		@}
 
 		[Foreign(Language.Java)]
 		static void unoOnGlobalLayout()
 		@{
-			int heightDiff = @{GetRealDisplayHeight():call()}-((FrameLayout)@{SuperLayout}).getHeight();
-			heightDiff -= @{GetStatusBarHeight():call()};
+			int heightDiff = @{GetRealDisplayHeight():Call()}-((FrameLayout)@{SuperLayout}).getHeight();
+			heightDiff -= @{GetStatusBarHeight():Call()};
 			int contentViewTop = com.fuse.Activity.getRootActivity().getWindow().findViewById(Window.ID_ANDROID_CONTENT).getTop();
-			boolean keyboardClosed = (heightDiff-contentViewTop)<(@{GetRealDisplayHeight():call()}/4);
+			boolean keyboardClosed = (heightDiff-contentViewTop)<(@{GetRealDisplayHeight():Call()}/4);
 			if (heightDiff!=@{lastKeyboardHeight} || @{firstSizing}) {
 				if (keyboardClosed) {
-					@{onHideKeyboard(int,bool):call(heightDiff, @{firstSizing})};
+					@{onHideKeyboard(int,bool):Call(heightDiff, @{firstSizing})};
 				} else {
-					@{onShowKeyboard(int,bool):call(heightDiff, @{firstSizing})};
+					@{onShowKeyboard(int,bool):Call(heightDiff, @{firstSizing})};
 				}
 			}
-			@{firstSizing:set(false)};
+			@{firstSizing:Set(false)};
 		@}
 
 		static void onShowKeyboard(int keyboardHeight, bool force)

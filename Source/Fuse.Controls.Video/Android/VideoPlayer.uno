@@ -302,23 +302,23 @@ namespace Fuse.Controls.VideoImpl.Android
 			player.setAudioStreamType(android.media.AudioManager.STREAM_MUSIC);
 			player.setOnPreparedListener(new android.media.MediaPlayer.OnPreparedListener() {
 				public void onPrepared(android.media.MediaPlayer mp) {
-					@{Fuse.Controls.VideoImpl.Android.MediaPlayer:of(_this).OnPrepared():call()};
+					@{Fuse.Controls.VideoImpl.Android.MediaPlayer:Of(_this).OnPrepared():Call()};
 				}
 			});
 			player.setOnCompletionListener(new android.media.MediaPlayer.OnCompletionListener() {
 				public void onCompletion(android.media.MediaPlayer mp) {
-					@{Fuse.Controls.VideoImpl.Android.MediaPlayer:of(_this).OnCompletion():call()};
+					@{Fuse.Controls.VideoImpl.Android.MediaPlayer:Of(_this).OnCompletion():Call()};
 				}
 			});
 			player.setOnErrorListener(new android.media.MediaPlayer.OnErrorListener() {
 				public boolean onError(android.media.MediaPlayer mp, int what, int extra) {
-					@{Fuse.Controls.VideoImpl.Android.MediaPlayer:of(_this).OnError(int,int):call(what, extra)};
+					@{Fuse.Controls.VideoImpl.Android.MediaPlayer:Of(_this).OnError(int,int):Call(what, extra)};
 					return false;
 				}
 			});
 			player.setOnBufferingUpdateListener(new android.media.MediaPlayer.OnBufferingUpdateListener() {
 				public void onBufferingUpdate(android.media.MediaPlayer mp, int percent) {
-					@{Fuse.Controls.VideoImpl.Android.MediaPlayer:of(_this).OnBuffer(int):call(percent)};
+					@{Fuse.Controls.VideoImpl.Android.MediaPlayer:Of(_this).OnBuffer(int):Call(percent)};
 				}
 			});
 			player.setSurface(((android.view.Surface)surfaceHandle));
@@ -331,7 +331,7 @@ namespace Fuse.Controls.VideoImpl.Android
 			android.graphics.SurfaceTexture surfaceTexture = new android.graphics.SurfaceTexture(glHandle);
 			surfaceTexture.setOnFrameAvailableListener(new android.graphics.SurfaceTexture.OnFrameAvailableListener() {
 				public void onFrameAvailable(android.graphics.SurfaceTexture surfaceTexture) {
-					@{Fuse.Controls.VideoImpl.Android.MediaPlayer:of(_this).OnFrameAvailable():call()};
+					@{Fuse.Controls.VideoImpl.Android.MediaPlayer:Of(_this).OnFrameAvailable():Call()};
 				}
 			});
 			return surfaceTexture;
@@ -398,7 +398,7 @@ namespace Fuse.Controls.VideoImpl.Android
 			catch(Exception e)
 			{
 				android.util.Log.e("Fuse.Video", e.getMessage());
-				@{Fuse.Controls.VideoImpl.Android.MediaPlayer:of(_this).OnErrorOccurred(string):call(e.getMessage())};
+				@{Fuse.Controls.VideoImpl.Android.MediaPlayer:Of(_this).OnErrorOccurred(string):Call(e.getMessage())};
 			}
 			player.prepareAsync();
 		@}
@@ -419,7 +419,7 @@ namespace Fuse.Controls.VideoImpl.Android
 			{
 				// checked exceptions suck (ﾉಥДಥ)ﾉ︵┻━┻･/
 				android.util.Log.e("Fuse.Video", e.getMessage());
-				@{Fuse.Controls.VideoImpl.Android.MediaPlayer:of(_this).OnErrorOccurred(string):call(e.getMessage())};
+				@{Fuse.Controls.VideoImpl.Android.MediaPlayer:Of(_this).OnErrorOccurred(string):Call(e.getMessage())};
 			}
 
 			/// AAAAAAAAAA JAVA
@@ -440,7 +440,7 @@ namespace Fuse.Controls.VideoImpl.Android
 			{
 				// (ﾉಥДಥ)ﾉ︵┻━┻･/
 				android.util.Log.e("Fuse.Video", e.getMessage());
-				@{Fuse.Controls.VideoImpl.Android.MediaPlayer:of(_this).OnErrorOccurred(string):call(e.getMessage())};
+				@{Fuse.Controls.VideoImpl.Android.MediaPlayer:Of(_this).OnErrorOccurred(string):Call(e.getMessage())};
 			}
 
 			player.prepareAsync();

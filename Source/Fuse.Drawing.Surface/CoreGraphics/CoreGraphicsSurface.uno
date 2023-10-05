@@ -539,7 +539,7 @@ namespace Fuse.Drawing
 			auto ctx = (CGLib::Context*)cp;
 			if (!ctx->RestoreState())
 			{
-				@{Fuse.Diagnostics.InternalError(string, object, string, int, string):call(uString::Utf8("Failed to restore state"), NULL, uString::Utf8(__FILE__), __LINE__, uString::Utf8(""))};
+				@{Fuse.Diagnostics.InternalError(string, object, string, int, string):Call(uString::Utf8("Failed to restore state"), NULL, uString::Utf8(__FILE__), __LINE__, uString::Utf8(""))};
 			}
 		@}
 	}

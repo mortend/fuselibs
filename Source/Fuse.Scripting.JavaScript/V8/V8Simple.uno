@@ -118,7 +118,7 @@ namespace Fuse.Scripting.V8.Simple
 	// Context
 	[DotNetType("Fuse.Scripting.V8.Simple.Context")]
 	[Require("Header.Include", "include/V8Simple.h")]
-	[Require("Source.Include", "@{Handle:include}")]
+	[Require("Source.Include", "@{Handle:Include}")]
 	[TargetSpecificImplementation]
 	extern(USE_V8) static class Context
 	{
@@ -130,11 +130,11 @@ namespace Fuse.Scripting.V8.Simple
 			return ::CreateJSContext(
 				([] (void* data) -> void
 				{
-					@{Handle.Free(IntPtr):call(data)};
+					@{Handle.Free(IntPtr):Call(data)};
 				}),
 				([] (void* external) -> void
 				{
-					@{Handle.Free(IntPtr):call(external)};
+					@{Handle.Free(IntPtr):Call(external)};
 				}));
 
 		@}

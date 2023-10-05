@@ -52,21 +52,21 @@ namespace Fuse.Controls.Native.iOS
 		[Foreign(Language.ObjC)]
 		public static void AddInputHandler(Visual owner, ViewHandle viewHandle)
 		@{
-			UIView* view = (UIView*)@{Fuse.Controls.Native.ViewHandle:of(viewHandle).HitTestHandle:get()};
+			UIView* view = (UIView*)@{Fuse.Controls.Native.ViewHandle:Of(viewHandle).HitTestHandle:Get()};
 			addInputHandler(view, ^void(int type, id<UnoObject> visual, id touches) {
 				switch(type)
 				{
 					case EVENTTYPE_PRESSED:
-						@{InputDispatch.OnTouchesBegan(Visual,ObjC.Object):call(visual, touches)};
+						@{InputDispatch.OnTouchesBegan(Visual,ObjC.Object):Call(visual, touches)};
 						break;
 					case EVENTTYPE_MOVED:
-						@{InputDispatch.OnTouchesMoved(Visual,ObjC.Object):call(visual, touches)};
+						@{InputDispatch.OnTouchesMoved(Visual,ObjC.Object):Call(visual, touches)};
 						break;
 					case EVENTTYPE_RELEASED:
-						@{InputDispatch.OnTouchesEnded(Visual,ObjC.Object):call(visual, touches)};
+						@{InputDispatch.OnTouchesEnded(Visual,ObjC.Object):Call(visual, touches)};
 						break;
 					case EVENTTYPE_CANCELLED:
-						@{InputDispatch.OnTouchesCancelled(Visual,ObjC.Object):call(visual, touches)};
+						@{InputDispatch.OnTouchesCancelled(Visual,ObjC.Object):Call(visual, touches)};
 						break;
 					default:
 						break;
@@ -77,7 +77,7 @@ namespace Fuse.Controls.Native.iOS
 		[Foreign(Language.ObjC)]
 		public static void RemoveInputHandler(ViewHandle viewHandle)
 		@{
-			UIView* view = (UIView*)@{Fuse.Controls.Native.ViewHandle:of(viewHandle).HitTestHandle:get()};
+			UIView* view = (UIView*)@{Fuse.Controls.Native.ViewHandle:Of(viewHandle).HitTestHandle:Get()};
 			removeInputHandler(view);
 		@}
 

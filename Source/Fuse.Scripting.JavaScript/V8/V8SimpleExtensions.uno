@@ -222,13 +222,13 @@ namespace Fuse.Scripting.V8
 		@{
 			return ::CreateJSCallback(
 				$0,
-				@{Handle.Create(object):call($1)},
+				@{Handle.Create(object):Call($1)},
 				([] (::JSContext* context, void* data, ::JSValue* const* args, int numArgs, ::JSValue** outError) -> ::JSValue*
 				{
 					@{WrappedCallback} callback = (@{WrappedCallback})data;
 
-					@{JSValue[]} unoArgs = ::uArray::New(@{JSValue[]:typeof}, numArgs, args);
-					return @{WrappedCallback:of(callback):call(unoArgs, outError)};
+					@{JSValue[]} unoArgs = ::uArray::New(@{JSValue[]:TypeOf}, numArgs, args);
+					return @{WrappedCallback:Of(callback):Call(unoArgs, outError)};
 				}),
 				$2
 				);
@@ -268,11 +268,11 @@ namespace Fuse.Scripting.V8
 		@{
 			/*::SetJSDebugMessageHandler(
 				$0,
-				@{Handle.Create(object):call($1)},
+				@{Handle.Create(object):Call($1)},
 				([] (void* data, ::JSString* message) -> void
 				{
 					@{Action<JSString>} handler = (@{Action<JSString>})data;
-					@{Action<JSString>:of(handler).Call(message)};
+					@{Action<JSString>:Of(handler).Call(message)};
 				}));*/
 		@}
 	}
