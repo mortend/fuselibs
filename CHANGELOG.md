@@ -1,5 +1,15 @@
 # Unreleased
 
+## 2.9.3
+
+### Fuse.Controls.CameraView
+- Fix permission problem on Android 13 (#1496)
+
+### Fuse.Controls.Video
+- Fix memory leak on Android (#1496)
+
+[`v2.9.2...v2.9.3`](https://github.com/fuse-open/fuselibs/compare/v2.9.2...v2.9.3)
+
 ## 2.9.2
 
 ### Fuse.Maps
